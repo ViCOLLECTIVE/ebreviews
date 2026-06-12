@@ -58,7 +58,7 @@
 
 <script>
   // ── Configuration ──────────────────────────────────────────────────────────
-  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYZG5Kismd1hQH-EmsqTGFume3zRnz0NswC8Fi3XJk6gjv9UGd6zS8SHdoky6GI9m8_w/exec';
+   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYZG5Kismd1hQH-EmsqTGFume3zRnz0NswC8Fi3XJk6gjv9UGd6zS8SHdoky6GI9m8_w/exec';
 
   var LOCATIONS = {
     'roesterei':        { name: 'ViCAFE Rösterei',         city: 'Zurich'   },
@@ -172,7 +172,7 @@
 
     fetch(APPS_SCRIPT_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify(data)
     })
     .then(function(r) { return r.json(); })
