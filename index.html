@@ -58,27 +58,27 @@
 
 <script>
   // ── Configuration ──────────────────────────────────────────────────────────
-   var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYZG5Kismd1hQH-EmsqTGFume3zRnz0NswC8Fi3XJk6gjv9UGd6zS8SHdoky6GI9m8_w/exec";
+  var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYZG5Kismd1hQH-EmsqTGFume3zRnz0NswC8Fi3XJk6gjv9UGd6zS8SHdoky6GI9m8_w/exec";
 
   var LOCATIONS = {
-    'roesterei':        { name: 'ViCAFE Rösterei',         city: 'Zurich'   },
-    'beethoven':        { name: 'ViCAFE Beethoven',        city: 'Zurich'   },
-    'roeschibach':      { name: 'ViCAFE Röschibach',       city: 'Zurich'   },
-    'campus-rondell':   { name: 'ViCAFE Campus Rondell',   city: 'Zurich'   },
-    'campus-irchel':    { name: 'ViCAFE Campus Irchel',    city: 'Zurich'   },
-    'kweer':            { name: 'ViCAFE Kweer',            city: 'Zurich'   },
-    'bahnhofstrasse':   { name: 'ViCAFE Bahnhofstrasse',   city: 'Zurich'   },
-    'bellevue':         { name: 'ViCAFE Bellevue',         city: 'Zurich'   },
-    'muensterhof':      { name: 'ViCAFE Münsterhof',       city: 'Zurich'   },
-    'campus-zhdk':      { name: 'ViCAFE Campus ZHdK',      city: 'Zurich'   },
-    'europaallee':      { name: 'ViCAFE Europaallee',      city: 'Zurich'   },
-    'zollhaus':         { name: 'ViCAFE Zollhaus',         city: 'Zurich'   },
-    'goldbrunnen':      { name: 'ViCAFE Goldbrunnen',      city: 'Zurich'   },
-    'gerold':           { name: 'ViCAFE Gerold',           city: 'Zurich'   },
-    'oerlikon':         { name: 'ViCAFE Oerlikon',         city: 'Zurich'   },
-    'eglisau':          { name: 'ViCAFE Eglisau',          city: 'Eglisau'  },
-    'marktplatz-basel': { name: 'ViCAFE Marktplatz Basel', city: 'Basel'    },
-    'centralbahnplatz': { name: 'ViCAFE Centralbahnplatz', city: 'Basel'    }
+    'roesterei':        { name: 'ViCAFE Rösterei',         city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJgemafNoLkEcR3j9QvcjdhOQ' },
+    'beethoven':        { name: 'ViCAFE Beethoven',        city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJN0ISMjALkEcRZUkv_MVQzAo' },
+    'roeschibach':      { name: 'ViCAFE Röschibach',       city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJHd1DWOQLkEcRwfKMSC2wmY8' },
+    'campus-rondell':   { name: 'ViCAFE Campus Rondell',   city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJmVZ28SmhmkcRbzJOZ7cUitA' },
+    'campus-irchel':    { name: 'ViCAFE Campus Irchel',    city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJU1F5aXMLkEcR2kvPxTm9TXw' },
+    'kweer':            { name: 'ViCAFE Kweer',            city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJAZh6jk6hmkcRZrAGC9g9Y3A' },
+    'bahnhofstrasse':   { name: 'ViCAFE Bahnhofstrasse',   city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJdVRexlYLkEcRtTEUh2lAFYo' },
+    'bellevue':         { name: 'ViCAFE Bellevue',         city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJqcIcWqugmkcR_fEmjex-7Mg' },
+    'muensterhof':      { name: 'ViCAFE Münsterhof',       city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJlXVmZb-hmkcR6dHGJz4aB84' },
+    'campus-zhdk':      { name: 'ViCAFE Campus ZHdK',      city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJ3-o_T-cLkEcRn62F66g-Uao' },
+    'europaallee':      { name: 'ViCAFE Europaallee',      city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJoyfdPNkLkEcRfFMxeEpl4Xs' },
+    'zollhaus':         { name: 'ViCAFE Zollhaus',         city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJWdagjzILkEcRs03tN7L5Zz8' },
+    'goldbrunnen':      { name: 'ViCAFE Goldbrunnen',      city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJC70V7iAKkEcRW70lQMYBzJ0' },
+    'gerold':           { name: 'ViCAFE Gerold',           city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJb0Plsj8KkEcRtdfqjjVNXtY' },
+    'oerlikon':         { name: 'ViCAFE Oerlikon',         city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJ21cUjP0LkEcRWsf_o2fQhWI' },
+    'eglisau':          { name: 'ViCAFE Eglisau',          city: 'Eglisau', review: 'https://search.google.com/local/writereview?placeid=ChIJ2Zqnrjx3kEcRpcgMXkXhA6w' },
+    'marktplatz-basel': { name: 'ViCAFE Marktplatz Basel', city: 'Basel',   review: 'https://search.google.com/local/writereview?placeid=ChIJbdxssyO5kUcRnfEWhMUz24o' },
+    'centralbahnplatz': { name: 'ViCAFE Centralbahnplatz', city: 'Basel',   review: 'https://search.google.com/local/writereview?placeid=ChIJ0Z-y60m5kUcRW6pNC-ytV1A' }
   };
   // ──────────────────────────────────────────────────────────────────────────
 
@@ -162,37 +162,33 @@
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner"></span>Wird gesendet...';
 
+    var reviewUrl = LOCATIONS[slug].review;
     var data = {
       vorname:    document.getElementById('vorname').value.trim(),
       nachname:   document.getElementById('nachname').value.trim(),
       email:      document.getElementById('email').value.trim(),
       newsletter: document.getElementById('newsletter').checked ? 'Ja' : 'Nein',
-      location:   document.querySelector('[name=location]').value
+      location:   slug
     };
 
+    // Fire-and-forget — no-cors bypasses the CORS preflight issue with Apps Script.
+    // The sheet write happens server-side; the review URL comes from client-side LOCATIONS.
     fetch(APPS_SCRIPT_URL, {
       method: 'POST',
+      mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify(data)
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(res) {
-      if (res.error) throw new Error(res.error);
-      var reviewUrl = res.url;
-      document.getElementById('formSection').style.display = 'none';
-      var successEl = document.getElementById('successSection');
-      successEl.style.display = 'block';
-      document.getElementById('reviewLink').href = reviewUrl;
-      setTimeout(function() { window.open(reviewUrl, '_top'); }, 1500);
-    })
-    .catch(function(err) {
-      btn.disabled = false;
-      btn.innerHTML = 'Zur Google Bewertung →';
-      alert('Fehler: ' + (err.message || err));
     });
+
+    // Show success immediately — don't wait for the opaque response
+    document.getElementById('formSection').style.display = 'none';
+    document.getElementById('successSection').style.display = 'block';
+    document.getElementById('reviewLink').href = reviewUrl;
+    setTimeout(function() { window.open(reviewUrl, '_top'); }, 1500);
 
     return false;
   }
 </script>
 </body>
 </html>
+  
