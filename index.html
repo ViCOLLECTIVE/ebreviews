@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ViCAFE</title>
+  <title>ViCAFE – Gewinne einen 50 CHF Gutschein</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -59,6 +59,7 @@
 <script>
   // ── Configuration ──────────────────────────────────────────────────────────
   var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYZG5Kismd1hQH-EmsqTGFume3zRnz0NswC8Fi3XJk6gjv9UGd6zS8SHdoky6GI9m8_w/exec";
+
   var LOCATIONS = {
     'roesterei':        { name: 'ViCAFE Rösterei',         city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJgemafNoLkEcR3j9QvcjdhOQ' },
     'beethoven':        { name: 'ViCAFE Beethoven',        city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJN0ISMjALkEcRZUkv_MVQzAo' },
@@ -81,13 +82,9 @@
   };
   // ──────────────────────────────────────────────────────────────────────────
 
-  
-
   var params = new URLSearchParams(window.location.search);
   var slug = (params.get('location') || '').toLowerCase().trim();
   var loc = LOCATIONS[slug];
-
-  
 
   if (loc) {
     var badge = document.getElementById('locationBadge');
@@ -99,13 +96,12 @@
   }
 
   function getFormHTML(slug) {
-    return 
-      '<div class="prize-banner">'
+    return '<div class="prize-banner">'
       + '<div class="prize-emoji">⭐</div>'
-      + '<div class="prize-title">Hello</div>'
-      + '<div class="prize-subtitle">Hinterlasse eine Google Bewertung und trage deine E-Mail Adresse ein.</div>'
+      + '<div class="prize-title">Gewinne einen 50 CHF Gutschein!</div>'
+      + '<div class="prize-subtitle">Hinterlasse eine Google Bewertung und trage deine E-Mail Adresse ein. So nimmst du automatisch an der Verlosung teil!</div>'
       + '</div>'
-      +'<div class="form-card">'
+      + '<div class="form-card">'
       + '<div id="formSection">'
       + '<div class="form-title">Kurz eintragen &amp; bewerten</div>'
       + '<div class="form-sub">Dauert nur 10 Sekunden! Danach leiten wir dich direkt weiter zur Google Bewertung.</div>'
