@@ -82,9 +82,13 @@
   };
   // ──────────────────────────────────────────────────────────────────────────
 
+  
+
   var params = new URLSearchParams(window.location.search);
   var slug = (params.get('location') || '').toLowerCase().trim();
   var loc = LOCATIONS[slug];
+
+  
 
   if (loc) {
     var badge = document.getElementById('locationBadge');
