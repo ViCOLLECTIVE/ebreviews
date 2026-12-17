@@ -1,195 +1,54 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <meta name="referrer" content="no-referrer">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ViCAFE</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; overflow-x: hidden; }
-    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F4EF; color: #1A1A1A; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
-    .container { width: 100%; max-width: 480px; padding: 24px 20px 40px; display: flex; flex-direction: column; align-items: center; }
-    .logo { width: 100px; margin-bottom: 8px; }
-    .location-badge { font-size: 13px; color: #8B6914; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 24px; }
-    .prize-banner { background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%); color: #fff; border-radius: 16px; padding: 20px 24px; text-align: center; width: 100%; margin-bottom: 24px; }
-    .prize-emoji { font-size: 32px; margin-bottom: 8px; }
-    .prize-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
-    .prize-subtitle { font-size: 14px; opacity: 0.85; line-height: 1.5; }
-    .form-card { background: #fff; border-radius: 16px; padding: 28px 24px; width: 100%; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-    .form-title { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
-    .form-sub { font-size: 13px; color: #777; margin-bottom: 20px; line-height: 1.5; }
-    .field { margin-bottom: 16px; }
-    .field label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; }
-    .field input[type="text"], .field input[type="email"] { width: 100%; padding: 14px 16px; border: 1.5px solid #E0DCD5; border-radius: 12px; font-size: 16px; font-family: inherit; background: #FAFAF8; transition: border-color 0.2s, box-shadow 0.2s; -webkit-appearance: none; }
-    .field input:focus { outline: none; border-color: #8B6914; box-shadow: 0 0 0 3px rgba(139,105,20,0.12); }
-    .newsletter-box { background: #FAF8F3; border: 1.5px solid #E8E3D9; border-radius: 12px; padding: 16px; margin: 20px 0; }
-    .newsletter-row { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
-    .newsletter-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: #8B6914; margin-top: 2px; flex-shrink: 0; cursor: pointer; }
-    .newsletter-label { font-size: 14px; line-height: 1.45; color: #444; }
-    .newsletter-hint { font-size: 12px; color: #999; margin-top: 10px; line-height: 1.5; font-style: italic; }
-    .submit-btn { width: 100%; padding: 16px; background: #1A1A1A; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; font-family: inherit; cursor: pointer; transition: background 0.2s, transform 0.1s; -webkit-appearance: none; }
-    .submit-btn:active { transform: scale(0.98); background: #333; }
-    .submit-btn:disabled { background: #999; cursor: not-allowed; }
-    .field input.error { border-color: #D32F2F; }
-    .error-msg { color: #D32F2F; font-size: 12px; margin-top: 4px; display: none; }
-    .footer { margin-top: 24px; text-align: center; font-size: 11px; color: #aaa; line-height: 1.5; width: 100%; }
-    .footer a { color: #8B6914; text-decoration: none; }
-    .spinner { display: inline-block; width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.6s linear infinite; vertical-align: middle; margin-right: 8px; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .error-page { text-align: center; padding: 60px 24px; }
-    .error-page h2 { font-size: 20px; margin: 16px 0 8px; }
-    .error-page p { color: #777; font-size: 14px; }
-    .success-msg { display: none; text-align: center; padding: 20px 0; }
-    .success-msg .check { font-size: 48px; margin-bottom: 12px; }
-    .success-msg h3 { font-size: 18px; margin-bottom: 8px; }
-    .success-msg p { font-size: 14px; color: #666; line-height: 1.5; }
-    .success-msg a.review-btn { display: inline-block; margin-top: 16px; padding: 14px 28px; background: #8B6914; color: #fff; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 16px; }
-  </style>
-</head>
-<body>
-<div class="container">
-  <img src="https://vicafe.ch/cdn/shop/files/ViCafe.svg" alt="ViCAFE" class="logo">
-  <div id="locationBadge" class="location-badge" style="display:none"></div>
-  <div id="mainContent"></div>
+<html lang="de"><head>
+<meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ViCAFE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;background:#F7F4EF;color:#1A1A1A;min-height:100vh}.container{max-width:440px;margin:0 auto;padding:24px 20px 40px;display:flex;flex-direction:column;align-items:center}.logo{width:100px;margin-bottom:10px}.lang{display:flex;gap:6px;margin-bottom:14px}.lang button{border:1px solid #E0DCD5;background:transparent;color:#888;font:inherit;font-size:12px;padding:4px 9px;border-radius:8px;cursor:pointer}.lang button.on{color:#1A1A1A;border-color:#1A1A1A}.location-badge{font-size:13px;color:#8B6914;font-weight:600;letter-spacing:.5px;margin-bottom:22px;text-align:center}h1{font-size:24px;font-weight:700;text-align:center;margin-bottom:8px}.lead{font-size:15px;color:#666;line-height:1.5;text-align:center;margin-bottom:22px}.btn{display:block;width:100%;padding:16px;border-radius:12px;font:inherit;font-size:16px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;border:none}.btn-primary{background:#1A1A1A;color:#fff}.btn-outline{background:#fff;color:#1A1A1A;border:1.5px solid #1A1A1A}.btn-gold{background:#8B6914;color:#fff;margin-top:16px}.btn:disabled{opacity:.6;cursor:default}.card{background:#fff;border-radius:16px;padding:24px 20px;width:100%;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-top:22px}.card h2{font-size:17px;font-weight:600;margin-bottom:4px}.card .sub{font-size:13px;color:#777;line-height:1.5;margin-bottom:18px}.field{margin-bottom:14px}.row{display:flex;gap:10px}.row .field{flex:1}.field label{display:block;font-size:13px;font-weight:600;color:#555;margin-bottom:6px}.field input{width:100%;padding:13px 14px;border:1.5px solid #E0DCD5;border-radius:12px;font:inherit;font-size:16px;background:#FAFAF8;-webkit-appearance:none}.field input:focus{outline:none;border-color:#8B6914;box-shadow:0 0 0 3px rgba(139,105,20,.12)}.field input.error{border-color:#D32F2F}.msg{font-size:13px;color:#D32F2F;margin:0 0 10px;display:none}.fine{font-size:12px;color:#999;line-height:1.5;margin-top:12px}.fine a{color:#8B6914;text-decoration:none}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.success{display:none;text-align:center;padding:8px 0}.success .check{font-size:44px;margin-bottom:10px}.success h3{font-size:18px;margin-bottom:6px}.success p{font-size:14px;color:#666}.error-page{text-align:center;padding:50px 10px}.error-page h2{font-size:20px;margin:14px 0 8px}.error-page p{color:#777;font-size:14px}.footer{margin-top:26px;text-align:center;font-size:11px;color:#aaa}.location-badge{display:none}</style></head>
+<body><div class="container">
+<img src="https://vicafe.ch/cdn/shop/files/ViCafe.svg" alt="ViCAFE" class="logo">
+<div class="lang" id="lang"></div>
+<div class="location-badge" id="badge"></div>
+<div id="main"></div>
+<div class="footer">&copy; <span id="year"></span> ViCAFE &ndash; Specialty Coffee</div>
 </div>
-
 <script>
-  // ── Configuration ──────────────────────────────────────────────────────────
-  var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYZG5Kismd1hQH-EmsqTGFume3zRnz0NswC8Fi3XJk6gjv9UGd6zS8SHdoky6GI9m8_w/exec";
-
-  var LOCATIONS = {
-    'roesterei':        { name: 'ViCAFE Rösterei',         city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJgemafNoLkEcR3j9QvcjdhOQ' },
-    'beethoven':        { name: 'ViCAFE Beethoven',        city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJN0ISMjALkEcRZUkv_MVQzAo' },
-    'roeschibach':      { name: 'ViCAFE Röschibach',       city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJHd1DWOQLkEcRwfKMSC2wmY8' },
-    'campus-rondell':   { name: 'ViCAFE Campus Rondell',   city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJmVZ28SmhmkcRbzJOZ7cUitA' },
-    'campus-irchel':    { name: 'ViCAFE Campus Irchel',    city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJU1F5aXMLkEcR2kvPxTm9TXw' },
-    'kweer':            { name: 'ViCAFE Kweer',            city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJAZh6jk6hmkcRZrAGC9g9Y3A' },
-    'bahnhofstrasse':   { name: 'ViCAFE Bahnhofstrasse',   city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJdVRexlYLkEcRtTEUh2lAFYo' },
-    'bellevue':         { name: 'ViCAFE Bellevue',         city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJqcIcWqugmkcR_fEmjex-7Mg' },
-    'muensterhof':      { name: 'ViCAFE Münsterhof',       city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJlXVmZb-hmkcR6dHGJz4aB84' },
-    'campus-zhdk':      { name: 'ViCAFE Campus ZHdK',      city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJ3-o_T-cLkEcRn62F66g-Uao' },
-    'europaallee':      { name: 'ViCAFE Europaallee',      city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJoyfdPNkLkEcRfFMxeEpl4Xs' },
-    'zollhaus':         { name: 'ViCAFE Zollhaus',         city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJWdagjzILkEcRs03tN7L5Zz8' },
-    'goldbrunnen':      { name: 'ViCAFE Goldbrunnen',      city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJC70V7iAKkEcRW70lQMYBzJ0' },
-    'gerold':           { name: 'ViCAFE Gerold',           city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJb0Plsj8KkEcRtdfqjjVNXtY' },
-    'oerlikon':         { name: 'ViCAFE Oerlikon',         city: 'Zurich',  review: 'https://search.google.com/local/writereview?placeid=ChIJ21cUjP0LkEcRWsf_o2fQhWI' },
-    'eglisau':          { name: 'ViCAFE Eglisau',          city: 'Eglisau', review: 'https://search.google.com/local/writereview?placeid=ChIJ2Zqnrjx3kEcRpcgMXkXhA6w' },
-    'marktplatz-basel': { name: 'ViCAFE Marktplatz Basel', city: 'Basel',   review: 'https://search.google.com/local/writereview?placeid=ChIJbdxssyO5kUcRnfEWhMUz24o' },
-    'centralbahnplatz': { name: 'ViCAFE Centralbahnplatz', city: 'Basel',   review: 'https://search.google.com/local/writereview?placeid=ChIJ0Z-y60m5kUcRW6pNC-ytV1A' },
-    'st-francois': { name: 'ViCAFE St. François', city: 'Lausanne', review: 'https://g.page/r/CR1Utmu1AzYXEBM/review' }
-  };
-  // ──────────────────────────────────────────────────────────────────────────
-
-  var params = new URLSearchParams(window.location.search);
-  var slug = (params.get('location') || '').toLowerCase().trim();
-  var loc = LOCATIONS[slug];
-
-  if (loc) {
-    var badge = document.getElementById('locationBadge');
-    badge.textContent = loc.name;
-    badge.style.display = 'block';
-    document.getElementById('mainContent').innerHTML = getFormHTML(slug);
-  } else {
-    document.getElementById('mainContent').innerHTML = getErrorHTML();
-  }
-
-  function getFormHTML(slug) {
-    return '<div class="prize-banner">'
-      + '<div class="prize-emoji">⭐</div>'
-      + '<div class="prize-title">Hello</div>'
-      + '<div class="prize-subtitle">Hinterlasse eine Google Bewertung und trage deine E-Mail Adresse ein.</div>'
-      + '</div>'
-      + '<div class="form-card">'
-      + '<div id="formSection">'
-      + '<div class="form-title">Kurz eintragen &amp; bewerten</div>'
-      + '<div class="form-sub">Dauert nur 10 Sekunden! Danach leiten wir dich direkt weiter zur Google Bewertung.</div>'
-      + '<form id="signupForm" onsubmit="return handleSubmit(event)">'
-      + '<input type="hidden" name="location" value="' + slug + '">'
-      + '<div class="field"><label for="vorname">Vorname</label>'
-      + '<input type="text" id="vorname" name="vorname" placeholder="Dein Vorname" required autocomplete="given-name">'
-      + '<div class="error-msg" id="vorname-error">Bitte gib deinen Vornamen ein.</div></div>'
-      + '<div class="field"><label for="nachname">Nachname</label>'
-      + '<input type="text" id="nachname" name="nachname" placeholder="Dein Nachname" required autocomplete="family-name">'
-      + '<div class="error-msg" id="nachname-error">Bitte gib deinen Nachnamen ein.</div></div>'
-      + '<div class="field"><label for="email">E-Mail</label>'
-      + '<input type="email" id="email" name="email" placeholder="deine@email.ch" required autocomplete="email">'
-      + '<div class="error-msg" id="email-error">Bitte gib eine gültige E-Mail-Adresse ein.</div></div>'
-      + '<div class="newsletter-box">'
-      + '<label class="newsletter-row">'
-      + '<input type="checkbox" id="newsletter" name="newsletter" checked>'
-      + '<span class="newsletter-label">Ja, ich möchte Teil der ViCAFE Community werden und den Newsletter abonnieren.</span>'
-      + '</label>'
-      + '<div class="newsletter-hint">Wir freuen uns sehr, wenn du dabei bist. Falls du das nicht möchtest, respektieren wir das natürlich. Entferne in diesem Fall einfach den Haken. Dein ViCAFE Team</div>'
-      + '</div>'
-      + '<button type="submit" class="submit-btn" id="submitBtn">Zur Google Bewertung &rarr;</button>'
-      + '</form>'
-      + '</div>'
-      + '<div class="success-msg" id="successSection">'
-      + '<div class="check">✅</div>'
-      + '<h3>Danke für deine Teilnahme!</h3>'
-      + '<p>Du wirst jetzt zur Google Bewertung weitergeleitet. Wir freuen uns über dein Feedback!</p>'
-      + '<a class="review-btn" id="reviewLink" href="#" target="_top">Jetzt bewerten &rarr;</a>'
-      + '</div>'
-      + '</div>'
-      + '<div class="footer">Mit der Teilnahme akzeptierst du unsere <a href="https://vicafe.ch/policies/privacy-policy" target="_blank">Datenschutzerklärung</a>.<br>&copy; ' + new Date().getFullYear() + ' ViCAFE &ndash; Specialty Coffee</div>';
-  }
-
-  function getErrorHTML() {
-    return '<div class="error-page">'
-      + '<div style="font-size:48px;">☕</div>'
-      + '<h2>Location nicht gefunden</h2>'
-      + '<p>Bitte scanne den QR-Code erneut in einer unserer ViCAFE Espresso Bars.</p>'
-      + '</div>';
-  }
-
-  function handleSubmit(e) {
-    e.preventDefault();
-    var ok = true;
-    ['vorname', 'nachname', 'email'].forEach(function(f) {
-      var el = document.getElementById(f);
-      var err = document.getElementById(f + '-error');
-      if (!el.value.trim() || (f === 'email' && !el.value.includes('@'))) {
-        el.classList.add('error'); err.style.display = 'block'; ok = false;
-      } else {
-        el.classList.remove('error'); err.style.display = 'none';
-      }
-    });
-    if (!ok) return false;
-
-    var btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span>Wird gesendet...';
-
-    var reviewUrl = LOCATIONS[slug].review;
-    var data = {
-      vorname:    document.getElementById('vorname').value.trim(),
-      nachname:   document.getElementById('nachname').value.trim(),
-      email:      document.getElementById('email').value.trim(),
-      newsletter: document.getElementById('newsletter').checked ? 'Ja' : 'Nein',
-      location:   slug
-    };
-
-    // Fire-and-forget — no-cors bypasses the CORS preflight issue with Apps Script.
-    // The sheet write happens server-side; the review URL comes from client-side LOCATIONS.
-    fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(data)
-    });
-
-    // Show success immediately — don't wait for the opaque response
-    document.getElementById('formSection').style.display = 'none';
-    document.getElementById('successSection').style.display = 'block';
-    document.getElementById('reviewLink').href = reviewUrl;
-    setTimeout(function() { window.open(reviewUrl, '_top'); }, 1500);
-
-    return false;
-  }
-</script>
-</body>
-</html>
-  
+var CFG={"locations":{"roesterei":{"name":"ViCAFE Rösterei","city":"Zurich","review":"https://g.page/r/Cd4_UL3I3YTkEAI/review"},"beethoven":{"name":"ViCAFE Beethoven","city":"Zurich","review":"https://g.page/r/CWVJL_zFUMwKEBM/review"},"roeschibach":{"name":"ViCAFE Röschibach","city":"Zurich","review":"https://g.page/r/CcHyjEgtsJmPEAE/review"},"campus-rondell":{"name":"ViCAFE Campus Rondell","city":"Zurich","review":"https://g.page/r/CW8yTme3FIrQEBM/review"},"campus-irchel":{"name":"ViCAFE Campus Irchel","city":"Zurich","review":"https://g.page/r/CdpLz8U5vU18EBM/review"},"kweer":{"name":"ViCAFE Kweer","city":"Zurich","review":"https://g.page/r/CWawBgvYPWNwEBM/review"},"bahnhofstrasse":{"name":"ViCAFE Bahnhofstrasse","city":"Zurich","review":"https://g.page/r/CbUxFIdpQBWKEBM/review"},"bellevue":{"name":"ViCAFE Bellevue","city":"Zurich","review":"https://g.page/r/Cf3xJo3sfuzIEBM/review"},"muensterhof":{"name":"ViCAFE Münsterhof","city":"Zurich","review":"https://g.page/r/CenRxic-GgfOEBM/review"},"campus-zhdk":{"name":"ViCAFE Campus ZHdK","city":"Zurich","review":"https://g.page/r/CZ-theuoPlGqEAE/review"},"europaallee":{"name":"ViCAFE Europaallee","city":"Zurich","review":"https://g.page/r/CXxTMXhKZeF7EBM/review"},"zollhaus":{"name":"ViCAFE Zollhaus","city":"Zurich","review":"https://g.page/r/CbNN7Tey-Wc_EAI/review"},"goldbrunnen":{"name":"ViCAFE Goldbrunnen","city":"Zurich","review":"https://g.page/r/CVu9JUDGAcydEBM/review"},"gerold":{"name":"ViCAFE Gerold","city":"Zurich","review":"https://g.page/r/CbXX6o41TV7WEBM/review"},"oerlikon":{"name":"ViCAFE Oerlikon","city":"Zurich","review":"https://g.page/r/CVrH_6Nn0IViEBM/review"},"eglisau":{"name":"ViCAFE Eglisau","city":"Eglisau","review":"https://g.page/r/CaXIDF5F4QOsEBM/review"},"marktplatz-basel":{"name":"ViCAFE Marktplatz Basel","city":"Basel","review":"https://g.page/r/CZ3xFoTFM9uKEBM/review"},"centralbahnplatz":{"name":"ViCAFE Centralbahnplatz","city":"Basel","review":"https://g.page/r/CVuqTQvsrVdQEBM/review"},"st-francois":{"name":"ViCAFE St. François","city":"Lausanne","review":"https://g.page/r/CR1Utmu1AzYXEBM/review","lang":"fr","langs":["fr","en","de"]}},"aliases":{"marktplatz":"marktplatz-basel","lausanne":"st-francois","saint-francois":"st-francois"},"texts":{"de":{"title":"Wie war dein Besuch?","lead":"Deine ehrliche Bewertung auf Google hilft uns und anderen Kaffeefans. Es dauert unter einer Minute.","direct":"Zur Google-Bewertung →","nlOpen":"Newsletter abonnieren (freiwillig)","nlLead":"Freiwillig und unabhängig von deiner Bewertung: neue Kaffees, Events und Neuigkeiten per E-Mail.","first":"Vorname (optional)","last":"Nachname (optional)","email":"E-Mail","nlBtn":"Anmelden und weiter zu Google","consent":"Mit der Anmeldung erhältst du den ViCAFE-Newsletter. Abmeldung jederzeit möglich.","privacy":"Datenschutzerklärung","sending":"Wird gesendet …","errEmail":"Bitte gib eine gültige E-Mail-Adresse ein.","errSave":"Das hat nicht geklappt. Du kannst trotzdem direkt bewerten.","okTitle":"Danke für deine Anmeldung!","okText":"Wir leiten dich jetzt zu Google weiter.","okBtn":"Jetzt bewerten →","notFoundTitle":"Standort nicht gefunden","notFoundText":"Bitte scanne den QR-Code in einer unserer ViCAFE Espresso Bars erneut."},"fr":{"title":"Comment s’est passée ta visite ?","lead":"Ton avis honnête sur Google nous aide, nous et d’autres amateurs de café. Cela prend moins d’une minute.","direct":"Laisser un avis sur Google →","nlOpen":"S’abonner à la newsletter (facultatif)","nlLead":"Facultatif et indépendant de ton avis : nouveaux cafés, événements et actualités par e-mail.","first":"Prénom (facultatif)","last":"Nom (facultatif)","email":"E-mail","nlBtn":"S’inscrire et continuer vers Google","consent":"En t’inscrivant, tu reçois la newsletter ViCAFE. Désinscription possible à tout moment.","privacy":"Protection des données","sending":"Envoi …","errEmail":"Merci d’indiquer une adresse e-mail valide.","errSave":"Cela n’a pas fonctionné. Tu peux quand même laisser un avis directement.","okTitle":"Merci pour ton inscription !","okText":"Nous te redirigeons vers Google.","okBtn":"Laisser un avis →","notFoundTitle":"Lieu introuvable","notFoundText":"Merci de scanner à nouveau le code QR dans l’un de nos bars ViCAFE."},"en":{"title":"How was your visit?","lead":"Your honest review on Google helps us and other coffee lovers. It takes less than a minute.","direct":"Leave a Google review →","nlOpen":"Subscribe to the newsletter (optional)","nlLead":"Optional and independent of your review: new coffees, events and news by email.","first":"First name (optional)","last":"Last name (optional)","email":"Email","nlBtn":"Sign up and continue to Google","consent":"By signing up you receive the ViCAFE newsletter. Unsubscribe any time.","privacy":"Privacy policy","sending":"Sending …","errEmail":"Please enter a valid email address.","errSave":"That didn’t work. You can still leave a review directly.","okTitle":"Thanks for signing up!","okText":"Taking you to Google now.","okBtn":"Leave a review →","notFoundTitle":"Location not found","notFoundText":"Please scan the QR code again in one of our ViCAFE espresso bars."}},"privacy":"https://vicafe.ch/policies/privacy-policy","exec":"https://script.google.com/macros/s/AKfycbxYZG5Kismd1hQH-EmsqTGFume3zRnz0NswC8Fi3XJk6gjv9UGd6zS8SHdoky6GI9m8_w/exec"};
+var params=new URLSearchParams(window.location.search);
+var raw=(params.get('location')||'').toLowerCase().trim();
+var slug=CFG.locations[raw]?raw:(CFG.aliases[raw]||'');
+var loc=CFG.locations[slug];
+var order=(loc&&loc.langs)||['de','fr','en'];
+var lang=(params.get('lang')||order[0]).toLowerCase();
+if(!CFG.texts[lang])lang=order[0];
+function t(k){return CFG.texts[lang][k];}
+function post(o){try{fetch(CFG.exec,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)});}catch(e){}}
+document.getElementById('lang').innerHTML=order.map(function(l){return '<button data-l="'+l+'">'+l.toUpperCase()+'</button>';}).join('');
+document.getElementById('main').innerHTML=loc?"<h1 data-t=\"title\"></h1><p class=\"lead\" data-t=\"lead\"></p><a class=\"btn btn-primary\" id=\"directBtn\" href=\"#\" target=\"_top\" rel=\"noopener\" data-t=\"direct\"></a><div class=\"card\"><div id=\"formSection\"><h2 data-t=\"nlOpen\"></h2><p class=\"sub\" data-t=\"nlLead\"></p><form id=\"nlForm\" novalidate><div class=\"row\"><div class=\"field\"><label for=\"vorname\" data-t=\"first\"></label><input id=\"vorname\" type=\"text\" autocomplete=\"given-name\" maxlength=\"60\"></div><div class=\"field\"><label for=\"nachname\" data-t=\"last\"></label><input id=\"nachname\" type=\"text\" autocomplete=\"family-name\" maxlength=\"60\"></div></div><div class=\"field\"><label for=\"email\" data-t=\"email\"></label><input id=\"email\" type=\"email\" inputmode=\"email\" autocomplete=\"email\" maxlength=\"120\"></div><div class=\"hp\" aria-hidden=\"true\"><input id=\"website\" tabindex=\"-1\" autocomplete=\"off\"></div><p class=\"msg\" id=\"msg\"></p><button class=\"btn btn-outline\" id=\"nlBtn\" type=\"submit\" data-t=\"nlBtn\"></button><p class=\"fine\"><span data-t=\"consent\"></span> <a id=\"privacy\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-t=\"privacy\"></a></p></form></div><div class=\"success\" id=\"successSection\"><div class=\"check\">&#9989;</div><h3 data-t=\"okTitle\"></h3><p data-t=\"okText\"></p><a class=\"btn btn-gold\" id=\"reviewLink\" href=\"#\" target=\"_top\" rel=\"noopener\" data-t=\"okBtn\"></a></div></div>":"<div class=\"error-page\"><div style=\"font-size:48px\">&#9749;</div><h2 data-t=\"notFoundTitle\"></h2><p data-t=\"notFoundText\"></p></div>";
+if(loc){var b=document.getElementById('badge');b.textContent=loc.name+' · '+(loc.city==='Zurich'?'Zürich':loc.city);b.style.display='block';}
+document.getElementById('year').textContent=new Date().getFullYear();
+function applyLang(l){lang=l;document.documentElement.lang=l;
+ [].forEach.call(document.querySelectorAll('[data-t]'),function(el){el.textContent=t(el.getAttribute('data-t'));});
+ [].forEach.call(document.querySelectorAll('#lang button'),function(x){x.className=x.getAttribute('data-l')===l?'on':'';});}
+[].forEach.call(document.querySelectorAll('#lang button'),function(x){x.addEventListener('click',function(){applyLang(x.getAttribute('data-l'));});});
+applyLang(lang);
+if(loc){
+ var direct=document.getElementById('directBtn');direct.href=loc.review;
+ document.getElementById('reviewLink').href=loc.review;
+ document.getElementById('privacy').href=CFG.privacy;
+ direct.addEventListener('click',function(){post({action:'click',location:slug,path:'direct',lang:lang});});
+ var form=document.getElementById('nlForm'),btn=document.getElementById('nlBtn'),msg=document.getElementById('msg'),em=document.getElementById('email');
+ function showErr(s){msg.textContent=s;msg.style.display='block';}
+ function done(){document.getElementById('formSection').style.display='none';document.getElementById('successSection').style.display='block';
+  setTimeout(function(){window.location.href=loc.review;},1500);}
+ form.addEventListener('submit',function(ev){ev.preventDefault();msg.style.display='none';
+  if(document.getElementById('website').value){done();return;}
+  var email=em.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){em.classList.add('error');showErr(t('errEmail'));em.focus();return;}
+  em.classList.remove('error');btn.disabled=true;btn.textContent=t('sending');
+  post({vorname:document.getElementById('vorname').value.trim(),nachname:document.getElementById('nachname').value.trim(),email:email,newsletter:'Ja',location:slug,lang:lang});
+  done();
+ });
+}
+</script></body></html>
